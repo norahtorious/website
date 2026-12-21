@@ -1,0 +1,105 @@
+/* ---------- Design tokens: change these first ---------- */
+:root {
+  --paper: #f2f4f1;
+  --ink: #1d2a3a;
+  --accent: #2f5fd0;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Page layout ---------- */
+.page {
+  display: grid;
+  grid-template-columns: auto 1fr;       /* name + nav | content */
+  gap: 3rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+.page--home { grid-template-columns: auto auto 1fr; }  /* name + nav | photo | text */
+
+/* ---------- Name + nav (same on every page) ---------- */
+h1 {
+  margin: 0 0 2.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+h1 a { display: inline-block; }
+h1 img { display: block; width: 150px; height: auto; }
+
+nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+nav a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+nav a:hover { color: var(--accent); }
+nav a[aria-current="page"] { font-weight: 500; text-decoration-thickness: 3px; }
+
+/* ---------- Home ---------- */
+.portrait {
+  width: 180px; height: 180px; margin: 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  display: grid; place-items: center; overflow: hidden;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.welcome { text-align: right; max-width: 34ch; justify-self: end; }
+.welcome p { margin: 0 0 1rem; }
+.welcome .lead { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.35; }
+
+/* ---------- Articles ---------- */
+.content { width: min(520px, 100%); justify-self: end; }
+
+.content h2 {
+  margin: 0 0 0.75rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;       /* matches the capitals in your sketch */
+}
+
+.highlights {
+  min-height: 180px;
+  padding: 1.25rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.section { margin-bottom: 3rem; }
+
+.article-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.article-list a { text-decoration: underline; text-underline-offset: 4px; }
+.article-list a:hover { color: var(--accent); }
+.article-list .meta { display: block; font-size: 0.95rem; opacity: 0.75; }
+
+.highlights .article-list a { font-family: var(--font-display); font-size: 1.35rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .page, .page--home { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
+  .welcome { text-align: left; justify-self: start; }
+  .content { justify-self: start; }
+  .content h2 { text-align: left; }
+}
